@@ -22,6 +22,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:image" content="photo.jpg">
 
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -34,8 +35,27 @@
     --accent: #1f4f6e;
     --accent-soft: #edf3f7;
     --bg: #f5f6f7;
+    --nav-bg: rgba(245,246,247,0.94);
+    --text-soft: #2b2f38;
+    --btn: #1f4f6e;
+    --btn-hover: #163a52;
+    --on-btn: #ffffff;
     --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color-scheme: light;
+  }
+  /* Tema scuro: segue il sistema, oppure il pulsante in alto a destra (ricordato nel browser) */
+  :root[data-theme="dark"] {
+    --bg: #2f343f; --text: #d9dee8; --muted: #9aa3b2; --rule: #434a58;
+    --accent: #99abc7; --accent-soft: #3a4250; --nav-bg: rgba(47,52,63,0.94);
+    --text-soft: #c3c9d4; --btn: #536d89; --btn-hover: #42586f; --on-btn: #ffffff; color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #2f343f; --text: #d9dee8; --muted: #9aa3b2; --rule: #434a58;
+    --accent: #99abc7; --accent-soft: #3a4250; --nav-bg: rgba(47,52,63,0.94);
+    --text-soft: #c3c9d4; --btn: #536d89; --btn-hover: #42586f; --on-btn: #ffffff; color-scheme: dark;
+    }
   }
 
   * { box-sizing: border-box; }
@@ -65,7 +85,7 @@
   /* ---------- Navigation ---------- */
   .nav {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(245,246,247,0.94);
+    background: var(--nav-bg);
     backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--rule);
   }
@@ -77,6 +97,8 @@
   .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; }
   .nav li a { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
   .nav li a:hover { color: var(--accent); text-decoration: none; }
+  .nav .theme { background: none; border: 0; padding: 0 0 0 6px; cursor: pointer; color: var(--muted); font-size: 1.05rem; line-height: 1; }
+  .nav .theme:hover { color: var(--accent); }
 
   /* ---------- Header ---------- */
   .hero { padding: 28px 0 36px; display: grid; grid-template-columns: 168px 1fr; gap: 36px; align-items: start; }
@@ -96,9 +118,9 @@
     padding: 7px 14px; border: 1px solid var(--accent); border-radius: 4px;
     color: var(--accent);
   }
-  .links a.primary { background: var(--accent); color: #fff; }
+  .links a.primary { background: var(--btn); border-color: var(--btn); color: var(--on-btn); }
   .links a:hover { text-decoration: none; background: var(--accent-soft); }
-  .links a.primary:hover { background: #163a52; }
+  .links a.primary:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
 
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
   .tags li {
@@ -138,7 +160,7 @@
   summary::-webkit-details-marker { display: none; }
   summary::before { content: "▸ "; }
   details[open] summary::before { content: "▾ "; }
-  details p { margin: 8px 0 0; font-size: 0.98rem; color: #2b2f38; }
+  details p { margin: 8px 0 0; font-size: 0.98rem; color: var(--text-soft); }
 
   /* ---------- Teaching ---------- */
   .courses { list-style: none; margin: 0; padding: 0; }
@@ -171,6 +193,7 @@
       <li><a href="#">About</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#teaching">Teaching</a></li>
+      <li><button class="theme" id="theme-toggle" type="button" aria-label="Switch theme">◐</button></li>
     </ul>
   </div>
 </nav>
@@ -293,6 +316,29 @@
     <p>Last updated: October 2026</p>
   </div>
 </footer>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById("theme-toggle");
+  function current() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function paint() {
+    var dark = current() === "dark";
+    btn.textContent = dark ? "\u2600" : "\u263E";
+    btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  }
+  btn.addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+</script>
 
 </body>
 </html>
