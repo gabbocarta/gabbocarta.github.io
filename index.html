@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================
+     COME AGGIORNARE QUESTO FILE
+     - Il testo tra parentesi quadre [COSÌ] va sostituito con i tuoi dati.
+     - Ogni paper è un blocco <li class="paper"> ... </li>: copia-incolla
+       un blocco per aggiungerne uno, cancellalo per toglierlo.
+     - L'abstract è dentro <details>: se non vuoi mostrarlo, elimina
+       l'intero blocco <details> ... </details>.
+     - La foto si chiama photo.jpg e il CV cv.pdf: basta sostituire i file
+       nella cartella del sito tenendo gli stessi nomi.
+     ============================================================ -->
+
+<title>Gabriele Carta — Economist</title>
+<meta name="description" content="Gabriele Carta is an Expert Economist at the Bank of Italy and a PhD candidate in Economics at Sapienza University of Rome. Research on monetary policy, firm heterogeneity and corporate investment.">
+<meta property="og:title" content="Gabriele Carta — Economist">
+<meta property="og:description" content="Research on monetary policy, firm heterogeneity and corporate investment.">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="photo.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --text: #1c1f26;
+    --muted: #5f6774;
+    --rule: #e2e5ea;
+    --accent: #1f4f6e;
+    --accent-soft: #edf3f7;
+    --bg: #ffffff;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- Navigation ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav .brand { font-weight: 600; color: var(--text); }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; }
+  .nav li a { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
+  .nav li a:hover { color: var(--accent); text-decoration: none; }
+
+  /* ---------- Header ---------- */
+  .hero { padding: 56px 0 40px; display: grid; grid-template-columns: 168px 1fr; gap: 36px; align-items: start; }
+  .hero img {
+    width: 168px; height: 168px; object-fit: cover;
+    border-radius: 6px; display: block;
+  }
+  .hero h1 { font-size: 2.5rem; line-height: 1.1; margin: 0 0 10px; font-weight: 600; letter-spacing: -0.01em; }
+  .hero .role { font-size: 1.125rem; margin: 0; }
+  .hero .affil { margin: 2px 0 0; }
+  .hero .mail { margin: 8px 0 0; color: var(--muted); font-family: var(--sans); font-size: 0.95rem; }
+  .hero .mail a { color: var(--muted); }
+
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .links a {
+    font-family: var(--sans); font-size: 0.875rem; font-weight: 500;
+    padding: 7px 14px; border: 1px solid var(--accent); border-radius: 4px;
+    color: var(--accent);
+  }
+  .links a.primary { background: var(--accent); color: #fff; }
+  .links a:hover { text-decoration: none; background: var(--accent-soft); }
+  .links a.primary:hover { background: #163a52; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .tags li {
+    font-family: var(--sans); font-size: 0.8125rem; color: var(--accent);
+    background: var(--accent-soft); padding: 4px 10px; border-radius: 3px;
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 36px 0; border-top: 1px solid var(--rule); scroll-margin-top: 70px; }
+  section h2 { font-size: 1.6rem; margin: 0 0 20px; font-weight: 600; letter-spacing: -0.01em; }
+  section h3 { font-size: 1.05rem; margin: 30px 0 12px; font-weight: 600; color: var(--muted); }
+  section h3:first-of-type { margin-top: 0; }
+  p { margin: 0 0 1em; }
+  #about p:last-child { margin-bottom: 0; }
+
+  /* ---------- Papers ---------- */
+  .papers { list-style: none; margin: 0; padding: 0; }
+  .paper { padding: 16px 0; border-top: 1px dashed var(--rule); }
+  .paper:first-child { border-top: 0; padding-top: 0; }
+  .paper .title { font-weight: 600; font-size: 1.1rem; line-height: 1.35; margin: 0; }
+  .paper .title a { color: var(--text); }
+  .paper .title a:hover { color: var(--accent); }
+  .paper .authors { margin: 4px 0 0; }
+  .paper .meta { margin: 6px 0 0; font-family: var(--sans); font-size: 0.875rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .paper .meta a { font-weight: 500; }
+
+  details { margin-top: 8px; }
+  summary {
+    cursor: pointer; font-family: var(--sans); font-size: 0.875rem; color: var(--accent);
+    list-style: none; display: inline-block; user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▸ "; }
+  details[open] summary::before { content: "▾ "; }
+  details p { margin: 8px 0 0; font-size: 0.98rem; color: #2b2f38; }
+
+  /* ---------- Teaching ---------- */
+  .courses { list-style: none; margin: 0; padding: 0; }
+  .course { padding: 12px 0; border-top: 1px dashed var(--rule); }
+  .course:first-child { border-top: 0; padding-top: 0; }
+  .course .name { font-weight: 600; margin: 0; }
+  .course .meta { margin: 2px 0 0; font-family: var(--sans); font-size: 0.875rem; color: var(--muted); }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+  footer p { margin: 0 0 4px; }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 640px) {
+    .nav ul { gap: 14px; }
+    .nav li a { font-size: 0.85rem; }
+    .hero { grid-template-columns: 1fr; gap: 22px; padding-top: 36px; }
+    .hero img { width: 128px; height: 128px; }
+    .hero h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Gabriele Carta</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="hero">
+    <img src="photo.jpg" alt="Gabriele Carta">
+    <div>
+      <h1>Gabriele Carta</h1>
+      <p class="role">Expert Economist, <a href="https://www.bancaditalia.it/">Bank of Italy</a></p>
+      <p class="affil">Directorate General for Economics, Statistics and Research — Statistical Analysis Directorate</p>
+      <p class="affil">PhD candidate in Economics, <a href="https://www.uniroma1.it/en">Sapienza University of Rome</a></p>
+      <p class="mail"><a href="mailto:gabriele.carta@unibocconi.it">gabriele.carta@unibocconi.it</a></p>
+
+      <div class="links">
+        <a class="primary" href="cv.pdf">CV</a>
+        <a href="mailto:gabriele.carta@unibocconi.it">Email</a>
+        <!-- Per attivare altri link, togli i segni di commento e metti l'indirizzo giusto:
+        <a href="https://scholar.google.com/citations?user=ID">Google Scholar</a>
+        <a href="https://github.com/username">GitHub</a>
+        -->
+      </div>
+
+      <ul class="tags">
+        <li>Monetary Economics</li>
+        <li>Firm Heterogeneity</li>
+        <li>Corporate Investment</li>
+        <li>Macro-Finance</li>
+        <li>Empirical Macroeconomics</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about">
+    <h2>About</h2>
+    <p>Welcome! I am an Expert Economist in the Statistical Analysis Directorate of the Bank of Italy (Directorate General for Economics, Statistics and Research) and a PhD candidate in Economics at Sapienza University of Rome, where I am supervised by Giuseppe Ragusa. I hold an MSc and a BSc in Economics and Social Sciences from Bocconi University.</p>
+    <p>Before joining the Bank, I was a research assistant to Carlo Favero at Bocconi University, where I also taught as a teaching assistant for several years, and I worked as a financial engineer at Rationis, developing yield-curve forecasting models and quantitative trading strategies. In 2024 I was a research intern in the Bank of Italy's Economic Outlook and Monetary Policy Directorate.</p>
+    <p>My research is in monetary economics and corporate finance. I study how monetary policy is transmitted to firms' investment and why its effects differ across firms, building on the literature on firm heterogeneity. My current projects examine how monetary policy shocks reshape the reallocation of capital goods across firms — new purchases, the used market and scrappage — and how leasing and long-term rental contracts respond to changes in the policy rate. A second strand of my work studies the link between the high-frequency stock–bond correlation and the term premium in the United States and the euro area.</p>
+  </section>
+
+  <!-- ===================== RESEARCH ===================== -->
+  <section id="research">
+    <h2>Research</h2>
+
+    <h3>Working papers</h3>
+    <ul class="papers">
+
+      <li class="paper">
+        <p class="title"><a href="papers/[file].pdf">[Titolo del working paper]</a></p>
+        <p class="authors">with [Coautore 1] and [Coautore 2]</p>
+        <p class="meta"><span>[Anno]</span><a href="papers/[file].pdf">PDF</a><a href="[link alle slide]">Slides</a></p>
+        <details>
+          <summary>Abstract</summary>
+          <p>[Abstract del paper.]</p>
+        </details>
+      </li>
+
+    </ul>
+
+    <h3>Work in progress</h3>
+    <ul class="papers">
+
+      <li class="paper">
+        <p class="title">Monetary Policy and the Reallocation of Vehicles across Firms</p>
+        <p class="authors">with [Coautori]</p>
+        <p class="meta"><span>Draft in progress</span><a href="[link alle slide]">Slides</a></p>
+        <details>
+          <summary>Abstract</summary>
+          <p>[Bozza da rivedere] Using firm-level data on purchases of new vehicles, sales of used vehicles between firms and scrappage, we study how monetary policy shocks affect the reallocation of capital goods across firms. Estimating Poisson pseudo-maximum-likelihood regressions at different horizons with firm fixed effects, we document how the margins of adjustment — new investment, trade in the used market and disposal — respond to monetary policy, and how the response differs across firms.</p>
+        </details>
+      </li>
+
+      <li class="paper">
+        <p class="title">Leasing, Long-Term Rentals and the Transmission of Monetary Policy</p>
+        <p class="authors">[solo autore / with Coautori]</p>
+        <p class="meta">Early stage</p>
+      </li>
+
+      <li class="paper">
+        <p class="title">The Stock–Bond Correlation and the Term Premium</p>
+        <p class="authors">[solo autore / with Coautori]</p>
+        <p class="meta">Draft in progress</p>
+        <details>
+          <summary>Abstract</summary>
+          <p>[Bozza da rivedere] This project studies the relationship between the high-frequency correlation of stock and bond returns and the ten-year term premium in the United States and the euro area.</p>
+        </details>
+      </li>
+
+    </ul>
+  </section>
+
+  <!-- ===================== TEACHING ===================== -->
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <ul class="courses">
+
+      <li class="course">
+        <p class="name">Sport Analytics</p>
+        <p class="meta">Teaching Assistant, Bocconi University</p>
+        <p class="meta">2021–2025</p>
+      </li>
+
+      <li class="course">
+        <p class="name">Theory of Finance</p>
+        <p class="meta">Teaching Assistant, Bocconi University</p>
+        <p class="meta">2021–2024</p>
+      </li>
+
+      <li class="course">
+        <p class="name">Python for Economists</p>
+        <p class="meta">Instructor, Master's and PhD courses, Bocconi University</p>
+        <p class="meta">2021–2022</p>
+      </li>
+
+      <li class="course">
+        <p class="name">Probability and Statistics</p>
+        <p class="meta">[Ruolo], [entry course for …], [Istituzione]</p>
+        <p class="meta">[Anni accademici]</p>
+      </li>
+
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Gabriele Carta, Bank of Italy — <a href="mailto:gabriele.carta@unibocconi.it">gabriele.carta@unibocconi.it</a></p>
+    <p>Last updated: October 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
