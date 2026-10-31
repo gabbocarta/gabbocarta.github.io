@@ -79,7 +79,7 @@
   .nav li a:hover { color: var(--accent); text-decoration: none; }
 
   /* ---------- Header ---------- */
-  .hero { padding: 56px 0 32px; display: grid; grid-template-columns: 168px 1fr; gap: 36px; align-items: start; }
+  .hero { padding: 56px 0 40px; display: grid; grid-template-columns: 168px 1fr; gap: 36px; align-items: start; }
   .hero img {
     width: 168px; height: 168px; object-fit: cover;
     border-radius: 6px; display: block;
@@ -106,7 +106,7 @@
     background: var(--accent-soft); padding: 4px 10px; border-radius: 3px;
   }
 
-  .disclaimer { margin: 0 0 32px; font-family: var(--sans); font-size: 0.85rem; color: var(--muted); font-style: italic; }
+  .disclaimer { margin: 20px 0 0; font-family: var(--sans); font-size: 0.85rem; color: var(--muted); font-style: italic; }
 
   /* ---------- Sections ---------- */
   section { padding: 36px 0; border-top: 1px solid var(--rule); }
@@ -114,7 +114,7 @@
   section h3 { font-size: 1.05rem; margin: 30px 0 12px; font-weight: 600; color: var(--muted); }
   section h3:first-of-type { margin-top: 0; }
   p { margin: 0 0 1em; }
-  .intro { padding: 0 0 28px; }
+  .intro { margin-top: 28px; }
   /* l'ultima sezione è alta almeno uno schermo, così il link del menu la porta in cima */
   main > section:last-of-type { min-height: 100vh; }
   .intro p:last-child { margin-bottom: 0; }
@@ -201,17 +201,16 @@
         <li>Monetary Policy</li>
         <li>Econometrics</li>
       </ul>
-    </div>
-  </header>
 
-  <!-- ===================== INTRO (ex About) ===================== -->
-  <div id="about" class="intro">
+      <div id="about" class="intro">
     <p>Ciao! I am an Expert Economist at the Bank of Italy (Directorate General for Economics, Statistics and Research) and a PhD candidate in Economics at Sapienza University of Rome. I hold an MSc and a BSc in Economics and Social Sciences from Bocconi University.</p>
     <p>Before joining the Bank, I worked as a financial engineer at Rationis, developing yield-curve forecasting models and quantitative trading strategies, and I was a research assistant and teaching assistant at Bocconi University.</p>
     <p>My main research interests are in Macro-Finance and Econometrics.</p>
-  </div>
+      </div>
 
-  <p class="disclaimer">The views expressed here are my own and do not necessarily reflect those of the Bank of Italy.</p>
+      <p class="disclaimer">The views expressed here are my own and do not necessarily reflect those of the Bank of Italy.</p>
+    </div>
+  </header>
 
 
 
