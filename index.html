@@ -115,7 +115,9 @@
   section h3 { font-size: 1.05rem; margin: 30px 0 12px; font-weight: 600; color: var(--muted); }
   section h3:first-of-type { margin-top: 0; }
   p { margin: 0 0 1em; }
-  .intro { padding: 0 0 28px; }
+  .intro { padding: 0 0 28px; scroll-margin-top: 70px; }
+  /* l'ultima sezione è alta almeno uno schermo, così il link del menu la porta in cima */
+  main > section:last-of-type { min-height: calc(100vh - 56px); }
   .intro p:last-child { margin-bottom: 0; }
 
   /* ---------- Papers ---------- */
